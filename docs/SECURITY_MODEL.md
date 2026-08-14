@@ -1,6 +1,6 @@
 # 🛡️ Modelo de Segurança e Limitações do Hermes Hub
 
-Este documento descreve honestamente o escopo de segurança, as políticas aplicadas e as limitações técnicas do ecossistema de plugins do **Hermes Agent Hub v0.3.0-rc.1**.
+Este documento descreve honestamente o escopo de segurança, as políticas aplicadas e as limitações técnicas do ecossistema de plugins do **Hermes Agent Hub v0.3.0-rc.2**.
 
 ---
 

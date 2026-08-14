@@ -25,7 +25,7 @@ Um dashboard local-first para descobrir, validar e gerenciar agentes de IA, Agen
 
 ## Instalação em 3 passos
 
-1. **Baixe o ZIP:** Faça o download de [hermes-agent-hub-v0.3.0-rc.1.zip](https://github.com/schaedler6/hermes-agent-hub/releases/download/v0.3.0-rc.1/hermes-agent-hub-v0.3.0-rc.1.zip) na Release do GitHub.
+1. **Baixe o ZIP:** Faça o download de [hermes-agent-hub-v0.3.0-rc.2.zip](https://github.com/schaedler6/hermes-agent-hub/releases/download/v0.3.0-rc.2/hermes-agent-hub-v0.3.0-rc.2.zip) na Release do GitHub.
 2. **Extraia os arquivos:** Extraia o conteúdo para uma pasta permanente.
 3. **Verifique o PowerShell 7+:** Confirme que o PowerShell Core (`pwsh`) está instalado no Windows. Caso não esteja, instale com:
 
@@ -33,7 +33,7 @@ Um dashboard local-first para descobrir, validar e gerenciar agentes de IA, Agen
 winget install Microsoft.PowerShell
 ```
 
-Página da release: [v0.3.0-rc.1](https://github.com/schaedler6/hermes-agent-hub/releases/tag/v0.3.0-rc.1)
+Página da release: [v0.3.0-rc.2](https://github.com/schaedler6/hermes-agent-hub/releases/tag/v0.3.0-rc.2)
 
 ---
 

@@ -1,6 +1,6 @@
 # 🔑 Modelo de Confiança Efetiva (Trust Model)
 
-Este documento descreve como a confiança efetiva e a autorização de execução de plugins são gerenciadas de forma externa e imutável pelo core do **Hermes Agent Hub v0.3.0-rc.1**.
+Este documento descreve como a confiança efetiva e a autorização de execução de plugins são gerenciadas de forma externa e imutável pelo core do **Hermes Agent Hub v0.3.0-rc.2**.
 
 ---
 

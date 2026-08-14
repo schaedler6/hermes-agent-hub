@@ -27,7 +27,7 @@ $PublicItems = @(
     "LICENSE",
     "README.md",
     "README.pt-BR.md",
-    "RELEASE_NOTES_v0.3.0-rc.1.md",
+    "RELEASE_NOTES_v0.3.0-rc.2.md",
     "PUBLISHING_SUMMARY.md",
     "Start-HermesHub.ps1",
     "config.json",
@@ -75,7 +75,7 @@ if (Test-Path $StagingLogsDir) {
 }
 
 # 4. Compacta a pasta de staging para dist/
-$ZipPath = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.1.zip"
+$ZipPath = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.2.zip"
 Write-Host "⚡ Compactando arquivos em $ZipPath..." -ForegroundColor Yellow
 
 # Usa PowerShell nativo Compress-Archive
@@ -84,20 +84,20 @@ Compress-Archive -Path "$StagingDir\*" -DestinationPath $ZipPath -Force
 # 5. Calcula Checksum SHA-256 do ZIP
 Write-Host "⚡ Calculando Checksum SHA-256..." -ForegroundColor Yellow
 $HashStream = Get-FileHash -Path $ZipPath -Algorithm SHA256
-$ChecksumPath = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.1.zip.sha256"
+$ChecksumPath = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.2.zip.sha256"
 $HashStream.Hash | Set-Content $ChecksumPath -Encoding utf8
 
 # 6. Cria o RELEASE_MANIFEST.json
 $ManifestPath = Join-Path $DistDir "RELEASE_MANIFEST.json"
 $Manifest = [ordered]@{
     name = "Hermes Agent Hub"
-    version = "v0.3.0-rc.1"
+    version = "v0.3.0-rc.2"
     createdAt = (Get-Date -Format "yyyy-MM-ddTHH:mm:ssZ")
     zipSha256 = $HashStream.Hash
     zipSize = (Get-Item $ZipPath).Length
     powershellMinimum = "7.0"
     supportedPlatforms = @("windows")
-    testCount = 66
+    testCount = 95
     license = "MIT"
     limitations = @(
         "Sem sandbox nativo de sistema operacional",

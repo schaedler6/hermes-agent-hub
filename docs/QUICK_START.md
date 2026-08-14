@@ -20,7 +20,7 @@ Para adicionar diretórios customizados da sua máquina, edite ou crie o arquivo
 {
   "skillSearchPaths": [
     "C:\\MeusProjetos\\skills",
-    "C:\\Users\\Usuario\\AppData\\Roaming\\Claude\\skills"
+    "$HOME\\.claude\\skills"
   ]
 }
 ```

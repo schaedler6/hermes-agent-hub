@@ -11,7 +11,7 @@ Este documento relaciona os arquivos que compõem o repositório público do **H
 *   `LICENSE` (Licença MIT)
 *   `README.md` (Documentação em inglês)
 *   `README.pt-BR.md` (Documentação em português brasileiro)
-*   `RELEASE_NOTES_v0.3.0-rc.1.md` (Notas de lançamento)
+*   `RELEASE_NOTES_v0.3.0-rc.2.md` (Notas de lançamento)
 *   `Start-HermesHub.ps1` (Script inicializador de bootstrap)
 *   `config.json` (Configuração padrão da distribuição)
 *   `config.example.json` (Modelo de configuração local)

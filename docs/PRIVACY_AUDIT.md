@@ -16,7 +16,7 @@ Buscamos de forma estática no repositório referências aos seguintes elementos
 ## 2. Resultados da Auditoria
 
 1.  **Caminhos Pessoais Removidos do Repositório Público:**
-    *   Todas as referências a `C:\Users\SCHAE` e nomes de usuário associados foram expurgadas dos arquivos de distribuição e do código versionado.
+    *   Todas as referências a caminhos pessoais absolutos e nomes de usuário associados foram expurgadas dos arquivos de distribuição e do código versionado.
     *   Caminhos absolutos foram substituídos por variáveis dinâmicas de escopo local (`$PSScriptRoot`, `$HOME`) ou omitidos por completo.
 2.  **Separação das Configurações de Máquina:**
     *   As configurações com caminhos locais de varredura do desenvolvedor foram totalmente isoladas no arquivo `config.local.json`, o qual está listado na lista de exclusões do `.gitignore`.
