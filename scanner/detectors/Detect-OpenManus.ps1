@@ -13,7 +13,7 @@ $Notes = ""
 $CaminhosVerificar = @(
     (Join-Path $env:USERPROFILE "OpenManus"),
     "C:\OpenManus",
-    "C:\Users\SCHAE\Projects\Personal\OpenManus"
+    (Join-Path ([Environment]::GetFolderPath('UserProfile')) "Projects\Personal\OpenManus")
 )
 
 if ($Config.customSearchPaths) {

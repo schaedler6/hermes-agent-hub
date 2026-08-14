@@ -109,7 +109,7 @@ Assert-True ($Logs.Count -gt 0) "Logs de varredura individuais criados no diret�
 # 7. Validação de segurança de caminhos
 Write-Host "`n[Fase 7] Verificando isolamento de diretórios..." -ForegroundColor Yellow
 # Garante que nenhum arquivo temporário ou relatório foi criado fora da raiz do projeto
-# O workspace é C:\Users\SCHAE\.gemini\antigravity\scratch\hermes-agent-hub
+# O teste deve funcionar em qualquer workspace, sem depender do perfil do autor.
 $ParentFiles = Get-ChildItem (Split-Path $ProjectRoot -Parent) -File -ErrorAction SilentlyContinue
 $ForaDaPasta = $false
 foreach ($f in $ParentFiles) {
@@ -539,16 +539,36 @@ if (Test-Path $GitIgnorePath) {
     Assert-True ($gitIgnoreContent -match "dist/") "dist/ está no .gitignore"
 }
 
-# 3. Ausência de caminhos pessoais nos arquivos públicos
+# 3. Sintaxe dos arquivos PowerShell públicos
+$PowerShellSyntaxErrors = @()
+$PowerShellFiles = Get-ChildItem -Path $ProjectRoot -File -Recurse -Include @("*.ps1", "*.psm1", "*.psd1")
+foreach ($f in $PowerShellFiles) {
+    $RelativePath = [IO.Path]::GetRelativePath($ProjectRoot, $f.FullName)
+    if ($RelativePath -match '^(\.git|logs|dist|dist_clean|scratch)[\\/]') { continue }
+    if ($RelativePath -match '^tests[\\/]fixtures[\\/]') { continue }
+    $Tokens = $null
+    $ParseErrors = $null
+    [Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$Tokens, [ref]$ParseErrors) | Out-Null
+    foreach ($ParseError in @($ParseErrors)) {
+        $PowerShellSyntaxErrors += $ParseError
+        Write-Host "Erro de sintaxe em ${RelativePath}:$($ParseError.Extent.StartLineNumber): $($ParseError.Message)" -ForegroundColor Red
+    }
+}
+Assert-True ($PowerShellSyntaxErrors.Count -eq 0) "Arquivos PowerShell públicos não possuem erros de sintaxe"
+
+# 4. Ausência de caminhos pessoais nos arquivos públicos
 $TextFiles = Get-ChildItem -Path $ProjectRoot -File -Recurse -Include @("*.ps1", "*.psm1", "*.psd1", "*.json", "*.md", "*.js", "*.css", "*.html", "*.svg")
 $LeakFound = $false
+$PrivatePathPattern = '(?i)(?:[A-Z]:)?[\\/]Users[\\/](?![<$%{])[^\\/\s`"'']+'
 foreach ($f in $TextFiles) {
-    if ($f.FullName -match '\\(\.git|logs|dist|dist_clean|scratch|config\.local\.json)\\') { continue }
+    $RelativePath = [IO.Path]::GetRelativePath($ProjectRoot, $f.FullName)
+    if ($RelativePath -match '^(\.git|logs|data|dist|dist_clean|scratch)[\\/]') { continue }
+    if ($RelativePath -eq 'config.local.json') { continue }
     if ($f.Name -match '-(data|trust|integrity)\.js(on)?$') { continue }
     $txt = Get-Content $f.FullName -Raw -Encoding utf8
-    if ($txt -match 'Users\\SCHAE' -or $txt -match 'Users/SCHAE') {
+    if ($txt -match $PrivatePathPattern) {
         $LeakFound = $true
-        Write-Host "Leque de caminho pessoal detectado em: $($f.FullName)" -ForegroundColor Red
+        Write-Host "Vazamento de caminho pessoal detectado em: $($f.FullName)" -ForegroundColor Red
     }
 }
 Assert-True (-not $LeakFound) "Nenhum caminho pessoal absoluto vazado em arquivos de código público"
@@ -577,6 +597,14 @@ if ($IsDevEnv) {
     $DistZip = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.1.zip"
     $DistChecksum = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.1.zip.sha256"
     $DistManifest = Join-Path $DistDir "RELEASE_MANIFEST.json"
+
+    if (-not (Test-Path $DistZip) -or -not (Test-Path $DistChecksum) -or -not (Test-Path $DistManifest) -or -not (Test-Path $StagingDir)) {
+        $BuildScript = Join-Path $ProjectRoot "tools\Build-Distribution.ps1"
+        if (Test-Path $BuildScript) {
+            Write-Host "[INFO] Artefatos de distribuição ausentes. Executando build clean-room antes da validação." -ForegroundColor Yellow
+            & $BuildScript
+        }
+    }
 
     Assert-True (Test-Path $DistZip) "Pacote ZIP de distribuição criado em dist/"
     Assert-True (Test-Path $DistChecksum) "Checksum do ZIP criado em dist/"

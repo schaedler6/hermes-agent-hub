@@ -17,7 +17,7 @@ Este guia descreve como instalar e configurar o **Hermes Agent Hub** em sua máq
 Baixe o arquivo comprimido `hermes-agent-hub-v0.3.0-rc.1.zip` da seção de Releases do projeto.
 
 ### 2. Extrair os Arquivos
-Extraia o conteúdo do arquivo ZIP para um diretório permanente de sua preferência (ex: `C:\Users\SeuUsuario\hermes-agent-hub`).
+Extraia o conteúdo do arquivo ZIP para um diretório permanente de sua preferência (ex.: `%USERPROFILE%\hermes-agent-hub`).
 
 ### 3. Verificar Dependências do PowerShell 7
 Abra o console e digite `pwsh --version`. Caso não possua o PowerShell 7 instalado, instale-o via winget:

@@ -93,7 +93,7 @@ foreach ($detectorFile in $Detectors) {
             Write-Log "Detector $NomeDetector não retornou nenhum objeto válido." "WARN"
         }
     } catch {
-        Write-Log "Falha ao executar detector $NomeDetector: $_" "ERROR"
+        Write-Log "Falha ao executar detector ${NomeDetector}: $_" "ERROR"
     }
 }
 
