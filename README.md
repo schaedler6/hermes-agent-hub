@@ -25,7 +25,7 @@ A local-first dashboard to discover, validate and manage AI agents, Agent Skills
 
 ## Installation in 3 Steps
 
-1. **Download the ZIP:** Download [hermes-agent-hub-v0.3.0-rc.1.zip](https://github.com/schaedler6/hermes-agent-hub/releases/download/v0.3.0-rc.1/hermes-agent-hub-v0.3.0-rc.1.zip) from the GitHub Release.
+1. **Download the ZIP:** Download [hermes-agent-hub-v0.3.0-rc.2.zip](https://github.com/schaedler6/hermes-agent-hub/releases/download/v0.3.0-rc.2/hermes-agent-hub-v0.3.0-rc.2.zip) from the GitHub Release.
 2. **Extract the files:** Extract the archive to a permanent local directory.
 3. **Check PowerShell 7+:** Ensure PowerShell Core (`pwsh`) is installed on Windows. If it is missing, install it with:
 
@@ -33,7 +33,7 @@ A local-first dashboard to discover, validate and manage AI agents, Agent Skills
 winget install Microsoft.PowerShell
 ```
 
-Release page: [v0.3.0-rc.1](https://github.com/schaedler6/hermes-agent-hub/releases/tag/v0.3.0-rc.1)
+Release page: [v0.3.0-rc.2](https://github.com/schaedler6/hermes-agent-hub/releases/tag/v0.3.0-rc.2)
 
 ---
 

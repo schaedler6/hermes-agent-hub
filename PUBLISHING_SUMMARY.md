@@ -1,4 +1,4 @@
-# 📦 Resumo de Preparação para Publicação — Hermes Agent Hub v0.3.0-rc.1
+# 📦 Resumo de Preparação para Publicação — Hermes Agent Hub v0.3.0-rc.2
 
 Este documento consolida o estado de empacotamento da Release Candidate.
 
@@ -6,7 +6,7 @@ Este documento consolida o estado de empacotamento da Release Candidate.
 
 ## 🚀 Informações de Lançamento
 *   **Nome:** Hermes Agent Hub
-*   **Versão:** `v0.3.0-rc.1`
+*   **Versão:** `v0.3.0-rc.2`
 *   **PowerShell Mínimo:** 7.0
 *   **Sistema Suportado:** Windows 10/11 (Plataforma oficialmente validada)
 *   **Licença:** MIT (Livre de telemetria ou chamadas externas)
@@ -21,6 +21,6 @@ Este documento consolida o estado de empacotamento da Release Candidate.
 ---
 
 ## 📁 Detalhes do Pacote ZIP
-*   **Caminho do Arquivo:** `dist/hermes-agent-hub-v0.3.0-rc.1.zip`
-*   **Checksum:** `dist/hermes-agent-hub-v0.3.0-rc.1.zip.sha256`
-*   **Status de Validação:** Aprovado em Staging Clean-Room.
+*   **Caminho do Arquivo:** `dist/hermes-agent-hub-v0.3.0-rc.2.zip`
+*   **Checksum:** `dist/hermes-agent-hub-v0.3.0-rc.2.zip.sha256`
+*   **Status de Validação:** 95/0 na suíte principal e 76/0 no ZIP extraído em clean-room.

@@ -20,7 +20,7 @@ Atualmente, apenas as seguintes versões recebem atualizações de segurança:
 
 | Versão | Suportada | Notas |
 | :--- | :---: | :--- |
-| `0.3.x` | Yes | Release Candidate v0.3.0-rc.1 |
+| `0.3.x` | Yes | Release Candidate v0.3.0-rc.2 |
 | `< 0.3` | No | Atualize para obter as correções de trust stores locais. |
 
 ---

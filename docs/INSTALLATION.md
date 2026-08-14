@@ -14,7 +14,7 @@ Este guia descreve como instalar e configurar o **Hermes Agent Hub** em sua máq
 ## 📦 Passos para Instalação
 
 ### 1. Baixar a Distribuição
-Baixe o arquivo comprimido `hermes-agent-hub-v0.3.0-rc.1.zip` da seção de Releases do projeto.
+Baixe o arquivo comprimido `hermes-agent-hub-v0.3.0-rc.2.zip` da seção de Releases do projeto.
 
 ### 2. Extrair os Arquivos
 Extraia o conteúdo do arquivo ZIP para um diretório permanente de sua preferência (ex.: `%USERPROFILE%\hermes-agent-hub`).

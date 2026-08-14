@@ -21,7 +21,7 @@ $PluginManagerScript = Join-Path $ProjectRoot "core\PluginManager.ps1"
 $DashboardHtml = Join-Path $ProjectRoot "dashboard\index.html"
 
 Write-Host "==========================================" -ForegroundColor Cyan
-Write-Host "🚀 INICIANDO HERMES AGENT HUB v0.3.0-rc.1" -ForegroundColor Cyan
+Write-Host "🚀 INICIANDO HERMES AGENT HUB v0.3.0-rc.2" -ForegroundColor Cyan
 Write-Host "==========================================" -ForegroundColor Cyan
 
 # 1. Executa o orquestrador de plugins do Core

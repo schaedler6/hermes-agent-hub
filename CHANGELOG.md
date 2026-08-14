@@ -4,6 +4,20 @@ Todas as alterações notáveis neste projeto serão documentadas neste arquivo.
 
 ---
 
+## [0.3.0-rc.2] — 2026-08-14
+
+Release Candidate de correção e revalidação clean-room.
+
+### Corrigido
+* Remoção de caminhos pessoais fixos do código e da documentação atual.
+* Build automático dos artefatos de distribuição antes das asserções da suíte.
+* Interpolação inválida em `scanner/scan.ps1`.
+
+### Adicionado
+* Gate genérico para caminhos absolutos de perfis de usuário.
+* Validação de sintaxe dos arquivos PowerShell públicos.
+* Baseline ampliada para 95 asserções na suíte principal e 76 no pacote clean-room.
+
 ## [0.3.0-rc.1] — 2026-07-17
 
 Esta Release Candidate consolida o modelo de extensibilidade por plugins e traz endurecimento de segurança robusto.

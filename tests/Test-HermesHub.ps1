@@ -594,8 +594,8 @@ $StagingDir = Join-Path $ProjectRoot "dist_clean"
 $IsDevEnv = -not ($ProjectRoot -match 'hermes-extraction-test' -or $ProjectRoot -match 'dist_clean')
 if ($IsDevEnv) {
     $DistDir = Join-Path $ProjectRoot "dist"
-    $DistZip = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.1.zip"
-    $DistChecksum = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.1.zip.sha256"
+    $DistZip = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.2.zip"
+    $DistChecksum = Join-Path $DistDir "hermes-agent-hub-v0.3.0-rc.2.zip.sha256"
     $DistManifest = Join-Path $DistDir "RELEASE_MANIFEST.json"
 
     if (-not (Test-Path $DistZip) -or -not (Test-Path $DistChecksum) -or -not (Test-Path $DistManifest) -or -not (Test-Path $StagingDir)) {
@@ -613,7 +613,8 @@ if ($IsDevEnv) {
     if (Test-Path $DistManifest) {
         $manifestObj = Get-Content $DistManifest -Raw -Encoding utf8 | ConvertFrom-Json
         Assert-True ($manifestObj.name -eq "Hermes Agent Hub") "RELEASE_MANIFEST.json possui o nome correto"
-        Assert-True ($manifestObj.version -eq "v0.3.0-rc.1") "RELEASE_MANIFEST.json possui a versão correta"
+        Assert-True ($manifestObj.version -eq "v0.3.0-rc.2") "RELEASE_MANIFEST.json possui a versão correta"
+        Assert-True ($manifestObj.testCount -eq 95) "RELEASE_MANIFEST.json registra a contagem atual da suíte"
         Assert-True ($manifestObj.zipSha256 -eq (Get-FileHash -Path $DistZip -Algorithm SHA256).Hash) "SHA-256 no manifesto bate com o arquivo ZIP físico"
     }
 
